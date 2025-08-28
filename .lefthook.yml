@@ -1,0 +1,16 @@
+pre-commit:
+  jobs:
+    - name: format
+      run: npm run format
+    - name: lint-html
+      run: npm run lint:html
+    - name: lint-css
+      run: npm run lint:css
+    - name: lint-js
+      run: npm run lint:js
+      stage_fixed: true
+pre-push:
+  jobs:
+    - name: lint
+      run: npm run lint
+      stage_fixed: true

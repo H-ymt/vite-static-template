@@ -1,0 +1,37 @@
+name: Deploy to Staging
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: FTP Deploy to Staging
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          ref: develop
+
+      - name: Use Node.js 22.18.0
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.18.0"
+
+      - name: Upgrade npm to 11.4.1
+        run: npm install -g npm@11.4.1
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build site
+        run: npm run build
+
+      - name: FTP Deploy
+        uses: SamKirkland/FTP-Deploy-Action@4.3.0
+        with:
+          server: ${{ secrets.FTP_HOST_STG }}
+          username: ${{ secrets.FTP_USER_STG }}
+          password: ${{ secrets.FTP_PASSWORD_STG }}
+          server-dir: /domain.com/public_html/
+          local-dir: dist/
